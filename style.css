@@ -1,0 +1,222 @@
+/* GLOBAL */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f3eaff;
+  margin: 0;
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TITLE */
+.app-title {
+  font-size: 34px;
+  color: #522c9e;
+  margin-bottom: 25px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ADD TASK */
+.add-section {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.add-section input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid #d7caff;
+  background: #ffffff;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.add-section input:focus {
+  border-color: #8a63ff;
+  box-shadow: 0 0 6px rgba(120, 80, 220, 0.4);
+  outline: none;
+}
+
+.add-section button {
+  padding: 14px 20px;
+  background: #6f3dff;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-section button:hover {
+  background: #5730d4;
+}
+
+/* CARD CONTAINER */
+.card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 850px;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 7px 20px rgba(90, 60, 180, 0.15);
+}
+
+/* CARD TITLE */
+.card-title {
+  text-align: center;
+  font-size: 26px;
+  color: #522c9e;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* SEARCH BAR */
+.search-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid #d7caff;
+  transition: 0.2s;
+}
+
+.search-row input:focus {
+  border-color: #8a63ff;
+  box-shadow: 0 0 6px rgba(120, 80, 220, 0.4);
+  outline: none;
+}
+
+.search-btn {
+  padding: 14px 20px;
+  background: #6f3dff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-btn:hover {
+  background: #5730d4;
+}
+
+/* TASK LIST */
+#taskList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* TASK ITEM */
+#taskList li {
+  background: #e8ddff;
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 10px rgba(100, 70, 200, 0.15);
+  transition: 0.2s ease;
+}
+
+#taskList li:hover {
+  transform: translateY(-2px);
+}
+
+/* TASK TEXT */
+#taskList li span {
+  flex: 1;
+  font-size: 16px;
+  color: #4b2f82;
+}
+
+/* TASK INPUT WHEN EDITING */
+#taskList li input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #cebaff;
+  font-size: 15px;
+}
+
+/* BUTTONS RIGHT SIDE */
+#taskList li button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+/* Align buttons right */
+#taskList li button:first-of-type {
+  margin-left: auto; /* MAGIC FIX — pushes Edit/Save to the right */
+}
+
+/* EDIT BUTTON */
+#taskList li button:nth-child(2) {
+  background: #6f3dff;
+}
+#taskList li button:nth-child(2):hover {
+  background: #5730d4;
+}
+
+/* DELETE BUTTON */
+#taskList li button:nth-child(3) {
+  background: #c637ff;
+}
+#taskList li button:nth-child(3):hover {
+  background: #9e24d1;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+  .add-section,
+  .search-row {
+    flex-direction: column;
+  }
+
+  .add-section button,
+  .search-btn {
+    width: 100%;
+  }
+
+  body {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  #taskList li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #taskList li button:first-of-type {
+    margin-left: 0; /* Reset for stacked layout */
+  }
+
+  #taskList li button {
+    width: 100%;
+  }
+}
